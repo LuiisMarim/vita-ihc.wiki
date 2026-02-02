@@ -91,9 +91,9 @@ O projeto utiliza uma stack alinhada ao estado da arte atual:
 
 ## 🏥 Contexto de Uso (IHC)
 
-O sistema foi concebido para atuar em cenários de atendimento, nos quais fatores como carga cognitiva, tempo limitado, fadiga e subjetividade podem impactar a qualidade e a consistência da avaliação clínica.
+* O sistema foi concebido para atuar em cenários de atendimento, nos quais fatores como carga cognitiva, tempo limitado, fadiga e subjetividade podem impactar a qualidade e a consistência da avaliação clínica.
 
-Nesse contexto, o VITA é utilizado em consultórios, clínicas especializadas ou centros de triagem como uma ferramenta complementar à prática profissional.
+* Nesse contexto, o VITA é utilizado em consultórios, clínicas especializadas ou centros de triagem como uma ferramenta complementar à prática profissional.
 ---
 
 ## 📚 Navegação da Wiki
