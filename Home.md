@@ -45,7 +45,7 @@ O VITA foi concebido para ser utilizado em **ambientes clínicos**, como consult
 
 ---
 
-## 💡 Benefícios Principais
+## 💡 Interface - Benefícios Principais
 
 Ao utilizar o VITA, o usuário obtém:
 
