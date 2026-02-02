@@ -91,14 +91,9 @@ O projeto utiliza uma stack alinhada ao estado da arte atual:
 
 ## 🏥 Contexto de Uso (IHC)
 
-Sob a perspectiva de **Interação Humano-Computador**, o VITA foi projetado para:
+O sistema foi concebido para atuar em cenários de atendimento, nos quais fatores como carga cognitiva, tempo limitado, fadiga e subjetividade podem impactar a qualidade e a consistência da avaliação clínica.
 
-* Minimizar erros decorrentes de fadiga humana
-* Garantir **transparência e interpretabilidade**
-* Manter o profissional no centro da tomada de decisão
-
-O sistema apoia a **pré-avaliação clínica**, ajudando na priorização de casos e validação de hipóteses diagnósticas.
-
+Nesse contexto, o VITA é utilizado em consultórios, clínicas especializadas ou centros de triagem como uma ferramenta complementar à prática profissional.
 ---
 
 ## 📚 Navegação da Wiki
