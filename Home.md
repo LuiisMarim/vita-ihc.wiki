@@ -6,6 +6,19 @@ Esta Wiki reúne **conceitos, decisões de projeto, fundamentos técnicos e aspe
 
 ---
 
+## 📚 Navegação da Wiki
+
+(FUTURO) Atrelar os links abaixo para explorar a documentação:
+
+* 📖 [**Análise de concorrência**](https://github.com/LuiisMarim/vita-ihc/wiki/An%C3%A1lise-de-concorr%C3%AAncia)
+* 🧩 **Arquitetura do Sistema**
+* 🎨 **Interface e IHC**
+* 🤖 **Modelos de IA e XAI**
+* 🧪 **Metodologia e Experimentos**
+* 📊 **Resultados Esperados**
+
+---
+
 ## 📌 Visão Geral
 
 O **VITA** foi projetado para atuar como um **Sistema de Apoio à Decisão Clínica**, auxiliando especialistas por meio da **análise automatizada de microexpressões faciais**.
@@ -94,20 +107,6 @@ O projeto utiliza uma stack alinhada ao estado da arte atual:
 * O sistema foi concebido para atuar em cenários de atendimento, nos quais fatores como carga cognitiva, tempo limitado, fadiga e subjetividade podem impactar a qualidade e a consistência da avaliação clínica.
 
 * Nesse contexto, o VITA é utilizado em consultórios, clínicas especializadas ou centros de triagem como uma ferramenta complementar à prática profissional.
----
-
-## 📚 Navegação da Wiki
-
-(FUTURO) Atrelar os links abaixo para explorar a documentação:
-
-* 📖 **Fundamentação Teórica**
-* 🧩 **Arquitetura do Sistema**
-* 🎨 **Interface e IHC**
-* 🤖 **Modelos de IA e XAI**
-* 🧪 **Metodologia e Experimentos**
-* 📊 **Resultados Esperados**
-
-*(As seções estão disponíveis no menu lateral da Wiki.)*
 
 ---
 
