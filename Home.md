@@ -8,8 +8,6 @@ Esta Wiki reúne **conceitos, decisões de projeto, fundamentos técnicos e aspe
 
 ## 📚 Navegação da Wiki
 
-(FUTURO) Atrelar os links abaixo para explorar a documentação:
-
 * 📖 [**Análise de concorrência**](https://github.com/LuiisMarim/vita-ihc/wiki/An%C3%A1lise-de-concorr%C3%AAncia)
 
 
