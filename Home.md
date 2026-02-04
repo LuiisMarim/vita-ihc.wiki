@@ -11,11 +11,7 @@ Esta Wiki reúne **conceitos, decisões de projeto, fundamentos técnicos e aspe
 (FUTURO) Atrelar os links abaixo para explorar a documentação:
 
 * 📖 [**Análise de concorrência**](https://github.com/LuiisMarim/vita-ihc/wiki/An%C3%A1lise-de-concorr%C3%AAncia)
-* 🧩 **Arquitetura do Sistema**
-* 🎨 **Interface e IHC**
-* 🤖 **Modelos de IA e XAI**
-* 🧪 **Metodologia e Experimentos**
-* 📊 **Resultados Esperados**
+
 
 ---
 
