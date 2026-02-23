@@ -9,6 +9,7 @@ Esta Wiki reúne **conceitos, decisões de projeto, fundamentos técnicos e aspe
 ## 📚 Navegação da Wiki
 
 * 📖 [**Análise de concorrência**](https://github.com/LuiisMarim/vita-ihc/wiki/An%C3%A1lise-de-concorr%C3%AAncia)
+* 👤 [**Persona**](https://github.com/LuiisMarim/vita-ihc/wiki/Personas)
 
 
 ---
