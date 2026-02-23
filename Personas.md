@@ -85,7 +85,7 @@ Para viabilizar a arquitetura de **Active Learning (Aprendizado Ativo)** e o **F
 - Principal dado de interação para evolução contínua do sistema  
 
 
-> **_NOTE:_**: Cada persona deve ter uma foto de rosto que a represente. Vocês podem utilizar esse [site](https://thispersondoesnotexist.com/) para gerar as fotos.
+![alt](https://github.com/LuiisMarim/vita-ihc/blob/main/DraHelena.jpg)
 
 # Mapa de empatia
 
