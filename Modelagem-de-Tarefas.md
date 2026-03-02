@@ -1,0 +1,152 @@
+# Modelagem de Tarefas – Sistema VITA
+
+---
+# Membro 1: Luis
+## 1. HTA (Hierarchical Task Analysis)  
+### Funcionalidade: Submissão de Imagem para Análise (Upload)
+
+### Explicação da Funcionalidade
+Esta é a tarefa gatilho do sistema.  
+O usuário acessa a plataforma e envia a imagem facial do paciente.
+
+O sistema:
+- Recebe a imagem  
+- Redimensiona para 224x224  
+- Normaliza as cores (pré-processamento)  
+- Inicia a análise com o modelo EfficientNet-B0  
+
+O plano utiliza:
+- >  → ordem sequencial  
+- +  → tarefas paralelas  
+
+### Modelo HTA
+
+0. Submeter imagem para análise 1>2  
+
+1. Preparar o ambiente no sistema 1>2  
+   1.1 Acessar a aplicação web do VITA  
+   1.2 Selecionar a opção "Nova Análise"  
+
+2. Inserir dados do paciente 1+2  
+   2.1 Fazer o upload da imagem facial capturada  
+   2.2 Visualizar a barra de progresso do sistema (feedback de status)  
+
+Plano 0: Fazer 1, depois 2.  
+Plano 1: Fazer 1.1, depois 1.2.  
+Plano 2: Fazer 2.1 e 2.2 concorrentemente.  
+
+---
+
+## 2. GOMS  
+### Funcionalidade: Inspeção Visual de IA Explicável (Mapas de Calor)
+
+### Explicação da Funcionalidade
+Para confiar no sistema "caixa-branca", o médico inspeciona visualmente o Mapa de Calor (Grad-CAM++) sobreposto ao rosto da criança, identificando áreas quentes (vermelhas/amarelas) que fundamentaram a decisão.
+
+### Modelo CMN-GOMS
+
+GOAL 0: validar predição da IA visualmente  
+
+GOAL 1: inspecionar o mapa de calor  
+
+METHOD 1.A: examinar as áreas de ativação na tela  
+SEL. RULE: o Score de Predição e a imagem sobreposta estão visíveis  
+
+OP 1.A.1: deslocar o olhar para o Heatmap gerado pelo Grad-CAM++  
+OP 1.A.2: examinar se as regiões quentes estão localizadas nos olhos e na boca  
+OP 1.A.3: comparar mentalmente as áreas destacadas com o conhecimento clínico sobre marcadores de TEA  
+
+---
+
+## 3. CTT (ConcurTaskTrees)  
+### Funcionalidade: Leitura do Relatório em Linguagem Natural
+
+### Explicação da Funcionalidade
+O sistema traduz as saídas técnicas e percentuais para um texto explicativo em linguagem natural, facilitando a comunicação com a família do paciente.
+
+Legenda:  
+>>  → relação sequencial (a próxima tarefa só inicia após a anterior terminar)
+
+### Modelo CTT
+
+Compreender_Relatório_Diagnóstico (Tarefa Abstrata)  
+
+Rolar_Página_Até_Relatório (Tarefa Interativa)  
+>>  
+Exibir_Texto_Linguagem_Natural (Tarefa do Sistema)  
+>>  
+Ler_Explicação_Detalhada_dos_Padrões (Tarefa do Usuário)  
+
+---
+
+# Membro 2: Stella 
+
+---
+
+## 4. HTA (Hierarchical Task Analysis)  
+### Funcionalidade: Ciclo de Feedback (Human-in-the-loop)
+
+### Explicação da Funcionalidade
+Antes de encerrar a sessão, o médico valida ou corrige a predição da IA.  
+Esses dados alimentam o módulo de Active Learning para retreinamento futuro.
+
+O plano utiliza:
+- /  → escolha/seleção  
+- >  → sequência  
+
+### Modelo HTA
+
+0. Fornecer feedback sobre a predição 1/2  
+
+1. Confirmar diagnóstico concordante 1>2  
+   1.1 Clicar no botão "Confirmar Predição"  
+   1.2 O sistema armazena a interação como dado validado  
+
+2. Corrigir diagnóstico discordante 1>2>3  
+   2.1 Clicar no botão "Corrigir Predição"  
+   2.2 Inserir a classe correta real do paciente  
+   2.3 O sistema prioriza a amostra para retreinamento futuro  
+
+Plano 0: Selecionar entre fazer 1 ou 2, dependendo da avaliação clínica do profissional.  
+
+---
+
+## 5. GOMS  
+### Funcionalidade: Análise da Contribuição Regional Anatômica
+
+### Explicação da Funcionalidade
+O usuário analisa gráficos de barras gerados a partir da malha facial do MediaPipe, que quantificam a importância percentual de regiões como olhos, boca e nariz para a predição final.
+
+### Modelo CMN-GOMS
+
+GOAL 0: quantificar biomarcadores faciais para embasar o laudo  
+
+GOAL 1: ler gráfico de contribuição regional  
+
+METHOD 1.A: examinar gráfico de barras na interface  
+SEL. RULE: a interface já processou a segmentação e os gráficos estão renderizados  
+
+OP 1.A.1: deslocar o olhar para a seção "Contribuição Regional"  
+OP 1.A.2: identificar qual a região de maior percentual (ex: Boca: 35.9%)  
+OP 1.A.3: registrar a métrica visualizada como evidência biométrica no prontuário  
+
+---
+
+## 6. CTT (ConcurTaskTrees)  
+### Funcionalidade: Exportação e Encerramento da Sessão
+
+### Explicação da Funcionalidade
+A última etapa consiste em gerar um laudo em PDF para anexação ao prontuário eletrônico do paciente, concluindo a triagem clínica.
+
+Legenda:  
+>>  → relação sequencial  
+
+### Modelo CTT
+
+Encerrar_Sessão_Diagnóstica (Tarefa Abstrata)  
+
+Clicar_em_Exportar_Relatório_PDF (Tarefa Interativa)  
+>>  
+Gerar_e_Baixar_Documento_PDF (Tarefa do Sistema)  
+>>  
+Anexar_Laudo_ao_Prontuário_Eletrônico (Tarefa do Usuário)  
