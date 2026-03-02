@@ -36,26 +36,7 @@ Plano 1: Fazer 1.1, depois 1.2.
 Plano 2: Fazer 2.1 e 2.2 concorrentemente.  
 
 ---
-```mermaid
-flowchart TD
-
-A0["0. Submeter imagem para análise"]
-
-A1["1. Preparar o ambiente no sistema"]
-A11["1.1 Acessar a aplicação web do VITA"]
-A12["1.2 Selecionar 'Nova Análise'"]
-
-A2["2. Inserir dados do paciente"]
-A21["2.1 Fazer upload da imagem facial"]
-A22["2.2 Visualizar barra de progresso"]
-
-A0 --> A1
-A0 --> A2
-
-A1 --> A11 --> A12
-A2 --> A21
-A2 --> A22
-```
+![HTA](https://github.com/LuiisMarim/vita-ihc/blob/main/HTA.png)
 
 ## 2. GOMS  
 ### Funcionalidade: Inspeção Visual de IA Explicável (Mapas de Calor)
