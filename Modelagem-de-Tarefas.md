@@ -36,7 +36,7 @@ Plano 1: Fazer 1.1, depois 1.2.
 Plano 2: Fazer 2.1 e 2.2 concorrentemente.  
 
 ---
-![HTA](https://github.com/LuiisMarim/vita-ihc/blob/main/HTA.png)
+![HTA](https://github.com/LuiisMarim/vita-ihc/blob/main/HTA.drawio%20(1).png)
 
 ## 2. GOMS  
 ### Funcionalidade: Inspeção Visual de IA Explicável (Mapas de Calor)
