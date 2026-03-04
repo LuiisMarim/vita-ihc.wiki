@@ -58,21 +58,6 @@ OP 1.A.2: examinar se as regiões quentes estão localizadas nos olhos e na boca
 OP 1.A.3: comparar mentalmente as áreas destacadas com o conhecimento clínico sobre marcadores de TEA  
 
 ---
-```mermaid
-flowchart TD
-
-G0["GOAL 0: Validar predição da IA visualmente"]
-G1["GOAL 1: Inspecionar mapa de calor"]
-
-M1["METHOD 1.A: Examinar áreas de ativação"]
-SR["Selection Rule: Score e imagem visíveis"]
-
-O1["OP 1.A.1: Olhar para o Heatmap"]
-O2["OP 1.A.2: Verificar regiões quentes (olhos/boca)"]
-O3["OP 1.A.3: Comparar com conhecimento clínico"]
-
-G0 --> G1 --> M1 --> SR --> O1 --> O2 --> O3
-```
 
 ## 3. CTT (ConcurTaskTrees)  
 ### Funcionalidade: Leitura do Relatório em Linguagem Natural
@@ -178,22 +163,6 @@ OP 1.A.2: identificar qual a região de maior percentual (ex: Boca: 35.9%)
 OP 1.A.3: registrar a métrica visualizada como evidência biométrica no prontuário  
 
 ---
-
-```mermaid
-flowchart TD
-
-RG0["GOAL 0: Quantificar biomarcadores faciais"]
-RG1["GOAL 1: Ler gráfico de contribuição"]
-
-RM1["METHOD 1.A: Examinar gráfico de barras"]
-RSR["Selection Rule: Segmentação processada"]
-
-RO1["OP 1.A.1: Olhar seção Contribuição Regional"]
-RO2["OP 1.A.2: Identificar maior percentual"]
-RO3["OP 1.A.3: Registrar métrica no prontuário"]
-
-RG0 --> RG1 --> RM1 --> RSR --> RO1 --> RO2 --> RO3
-```
 
 ## 6. CTT (ConcurTaskTrees)  
 ### Funcionalidade: Exportação e Encerramento da Sessão
