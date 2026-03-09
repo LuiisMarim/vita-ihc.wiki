@@ -13,11 +13,7 @@ O sistema:
 - Recebe a imagem  
 - Redimensiona para 224x224  
 - Normaliza as cores (pré-processamento)  
-- Inicia a análise com o modelo EfficientNet-B0  
-
-O plano utiliza:
-- >  → ordem sequencial  
-- +  → tarefas paralelas  
+- Inicia a análise com o modelo EfficientNet-B0    
 
 ### Modelo HTA
 
@@ -101,10 +97,6 @@ C0 --> C1 --> C2 --> C3
 Antes de encerrar a sessão, o médico valida ou corrige a predição da IA.  
 Esses dados alimentam o módulo de Active Learning para retreinamento futuro.
 
-O plano utiliza:
-- /  → escolha/seleção  
-- >  → sequência  
-
 ### Modelo HTA
 
 0. Fornecer feedback sobre a predição 1/2  
@@ -122,26 +114,8 @@ Plano 0: Selecionar entre fazer 1 ou 2, dependendo da avaliação clínica do pr
 
 ---
 
-```mermaid
-flowchart TD
+![HTA](https://github.com/LuiisMarim/vita-ihc/blob/main/HTA2.drawio.png)
 
-F0["0. Fornecer feedback sobre predição"]
-
-F1["1. Confirmar diagnóstico"]
-F11["1.1 Clicar 'Confirmar Predição'"]
-F12["1.2 Sistema armazena dado validado"]
-
-F2["2. Corrigir diagnóstico"]
-F21["2.1 Clicar 'Corrigir Predição'"]
-F22["2.2 Inserir classe correta"]
-F23["2.3 Priorizar amostra para retreinamento"]
-
-F0 -->|Escolha| F1
-F0 -->|Escolha| F2
-
-F1 --> F11 --> F12
-F2 --> F21 --> F22 --> F23
-```
 
 ## 5. GOMS  
 ### Funcionalidade: Análise da Contribuição Regional Anatômica
