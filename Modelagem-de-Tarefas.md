@@ -75,16 +75,7 @@ Exibir_Texto_Linguagem_Natural (Tarefa do Sistema)
 Ler_Explicação_Detalhada_dos_Padrões (Tarefa do Usuário)  
 
 ---
-```mermaid
-flowchart LR
-
-C0["Compreender Relatório Diagnóstico"]
-C1["Rolar Página até Relatório"]
-C2["Exibir Texto em Linguagem Natural"]
-C3["Ler Explicação Detalhada"]
-
-C0 --> C1 --> C2 --> C3
-```
+![CTT](https://github.com/LuiisMarim/vita-ihc/blob/main/CTT.drawio.png)
 
 # Membro 2: Stella 
 
@@ -157,14 +148,4 @@ Gerar_e_Baixar_Documento_PDF (Tarefa do Sistema)
 >>  
 Anexar_Laudo_ao_Prontuário_Eletrônico (Tarefa do Usuário)  
 ---
-
-```mermaid
-flowchart LR
-
-E0["Encerrar Sessão Diagnóstica"]
-E1["Clicar Exportar Relatório PDF"]
-E2["Gerar e Baixar Documento PDF"]
-E3["Anexar Laudo ao Prontuário Eletrônico"]
-
-E0 --> E1 --> E2 --> E3
-```
+![CTT](https://github.com/LuiisMarim/vita-ihc/blob/main/CTT1.drawio%20(1).png)
