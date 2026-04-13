@@ -1,5 +1,3 @@
-# Prototipação em Papel
- 
 > **NOTA:** Esta entrega documenta o processo completo de prototipação do sistema VITA, cobrindo desde a identificação de tarefas críticas do usuário até os testes com colegas e os resultados obtidos.
  
 ---
