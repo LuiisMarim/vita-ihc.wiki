@@ -12,6 +12,7 @@ Esta Wiki reúne **conceitos, decisões de projeto, fundamentos técnicos e aspe
 * 👤 [**Persona**](https://github.com/LuiisMarim/vita-ihc/wiki/Personas)
 * 🔍 [**Cenário de Análise/Problema**](https://github.com/LuiisMarim/vita-ihc/wiki/Cen%C3%A1rio-de-An%C3%A1lise-Problema)
 * ✏️ [**Análise de Tarefas**](https://github.com/LuiisMarim/vita-ihc/wiki/Modelagem-de-Tarefas)
+* 🧻 [**Prototipação em Papel](https://github.com/LuiisMarim/vita-ihc/wiki//Prototipacao-em-Papel)
 * 🛟 [**Coleta de dados**](https://github.com/LuiisMarim/vita-ihc/wiki/Coleta-de-Dados)
 * ©️ [**Ciclo de vida da engenharia de usabilidade**](https://github.com/LuiisMarim/vita-ihc/wiki/Ciclo-de-Vida)
 * ➰ [**Modelo Conceitual** ](https://github.com/LuiisMarim/vita-ihc/wiki//Modelo-conceitual)
