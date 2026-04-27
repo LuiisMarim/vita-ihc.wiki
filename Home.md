@@ -16,6 +16,7 @@ Esta Wiki reúne **conceitos, decisões de projeto, fundamentos técnicos e aspe
 * 🛟 [**Coleta de dados**](https://github.com/LuiisMarim/vita-ihc/wiki/Coleta-de-Dados)
 * ©️ [**Ciclo de vida da engenharia de usabilidade**](https://github.com/LuiisMarim/vita-ihc/wiki/Ciclo-de-Vida)
 * ➰ [**Modelo Conceitual** ](https://github.com/LuiisMarim/vita-ihc/wiki//Modelo-conceitual)
+* 💬 [**MoLic**](https://github.com/LuiisMarim/vita-ihc/wiki/MoLic)
 
 ---
 
