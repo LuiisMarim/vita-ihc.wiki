@@ -17,6 +17,9 @@ Esta Wiki reúne **conceitos, decisões de projeto, fundamentos técnicos e aspe
 * ©️ [**Ciclo de vida da engenharia de usabilidade**](https://github.com/LuiisMarim/vita-ihc/wiki/Ciclo-de-Vida)
 * ➰ [**Modelo Conceitual** ](https://github.com/LuiisMarim/vita-ihc/wiki//Modelo-conceitual)
 * 💬 [**MoLic**](https://github.com/LuiisMarim/vita-ihc/wiki/MoLic)
+* 📋 [**Planejamento de Atividades**](https://github.com/LuiisMarim/vita-ihc/wiki/Planejamento-de-Avalia%C3%A7%C3%A3o)
+* 🔍 [**Avaliação de IHC através de Inspeção Heurística**](https://github.com/LuiisMarim/vita-ihc/wiki/Avalia%C3%A7%C3%A3o-de-IHC-atrav%C3%A9s-de-Inspe%C3%A7%C3%A3o-Heur%C3%ADstica)
+* 🖱️ [**Avaliação de Usabilidade baseado em Observação do Usuário**](https://github.com/LuiisMarim/vita-ihc/wiki/Avalia%C3%A7%C3%A3o-de-Usabilidade-baseado-em-Observa%C3%A7%C3%A3o-do-Usu%C3%A1rio)
 
 ---
 
