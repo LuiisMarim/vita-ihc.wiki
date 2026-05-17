@@ -12,27 +12,230 @@ D | Decidir sobre questões éticas: O sistema lida com dados sensíveis (imagen
 E | Avaliar, interpretar e apresentar os dados: A análise e produção dos resultados precisam considerar vários aspectos... No contexto do VITA, devemos triangular os dados de performance (ex: tempo para executar o upload e analisar o laudo) com os dados qualitativos de aceitação clínica. Deve-se verificar a validade ecológica do estudo — o quanto o relatório em linguagem natural da IA realmente auxiliou a tomada de decisão. Os resultados devem apontar correções de interface e mitigações de riscos de Data Poisoning através de entradas erradas no Feedback Loop.
 
 
-<hr>
-<h3>2) Lista de Instrumentos e sua modelagem para o VITA</h3>
-<p>Para a execução deste planejamento, os instrumentos citados deverão ser modelados com especificidades do ecossistema médico e de engenharia do VITA:</p>
-<p><strong>1) Termo de Consentimento Livre e Esclarecido (TCLE)</strong></p>
-<ul>
-<li><strong>Foco VITA:</strong> Além das cláusulas padrão de desistência e gravação de áudio/tela, o TCLE deve garantir ao profissional de saúde a confidencialidade de sua participação e assegurar que as imagens biométricas faciais exibidas no teste possuem consentimento prévio para uso em pesquisa acadêmica, mitigando ameaças de <em>Information Disclosure</em> (Vazamento de Dados).</li>
-</ul>
-<p><strong>2) Questionários (Pré e Pós-teste)</strong></p>
-<ul>
-<li><strong>Questionário de Perfil (Pré-teste):</strong> Mapear a familiaridade do médico com o uso de IA e ferramentas digitais de diagnóstico (para separar usuários novatos dos experientes).</li>
-<li><strong>Questionário/Entrevista (Pós-teste):</strong> Focado na percepção de "Transparência" (<em>Trustworthiness</em>). Perguntas como: <em>"As áreas destacadas no mapa de calor fazem sentido biológico para você?"</em> ou <em>"A ferramenta poderia gerar um viés no seu laudo tradicional?"</em>.</li>
-</ul>
-<p><strong>3) Tabela de Observação</strong></p>
-<ul>
-<li><strong>Foco VITA:</strong> Uma planilha para o moderador anotar atritos nas tarefas críticas modeladas (HTA/GOMS). A tabela deve conter colunas para: <em>Número da Tarefa, Sucesso/Falha, Tempo Gasto e Observações Cognitivas</em>.</li>
-<li><strong>Tarefas a observar:</strong> (1) Submeter imagem facial para análise; (2) Inspecionar o gráfico de contribuição regional anatômica (olhos, boca, nariz); (3) Utilizar os botões de <em>Confirmar/Corrigir Predição</em>.</li>
-</ul>
-<p><strong>4) Formulário de Avaliação Heurística</strong></p>
-<ul>
-<li><strong>Foco VITA:</strong> Uma matriz padronizada contendo: <em>Heurística Violada, Descrição do Erro, Local na Interface, Nível de Gravidade (0 a 4) e Recomendação de Solução</em>.</li>
-<li><em>Exemplo de uso:</em> Caso o sistema não exiba uma barra de progresso durante a extração de características faciais pelo MediaPipe, o especialista registrará a violação da heurística de <strong>"Visibilidade do estado do sistema"</strong>, com gravidade alta, pois no ambiente clínico, demoras sem <em>feedback</em> podem fazer o usuário abandonar a ferramenta imaginando que ela travou.</li>
-</ul></body></html><!--EndFragment-->
-</body>
-</html>
+# Instrumentos de Avaliação (Prontos para Aplicação)
+
+---
+
+# 1. Termo de Consentimento Livre e Esclarecido (TCLE) Completo
+
+> Este documento deve ser impresso e assinado pelo participante antes de qualquer interação com o sistema, garantindo ética, privacidade e conformidade com as diretrizes de pesquisa envolvendo seres humanos.
+
+---
+
+## Pesquisa
+### Avaliação de Usabilidade do Sistema VITA (Apoio ao Diagnóstico de TEA)
+
+**Pesquisadores:**  
+Luis Augusto M Marim  
+Stella de Oliveira Correia
+
+---
+
+## 1) Procedimento
+
+Você está sendo convidado(a) a participar de um teste de usabilidade do sistema web VITA.
+
+Durante a pesquisa, você utilizará a ferramenta para:
+- submeter imagens faciais de teste fornecidas pelos pesquisadores;
+- interpretar resultados de Inteligência Artificial Explicável (XAI);
+- analisar mapas de calor (Heatmaps);
+- e avaliar relatórios clínicos automáticos.
+
+Solicitamos autorização para:
+- gravação de tela;
+- gravação de áudio;
+- observação das interações;
+- e aplicação de questionários pré e pós-teste.
+
+---
+
+## 2) Riscos e Segurança da Informação
+
+Esta pesquisa não possui o objetivo de avaliar sua capacidade clínica ou profissional.
+
+Serão adotadas medidas técnicas e organizacionais para garantir:
+- anonimização dos dados;
+- confidencialidade das respostas;
+- proteção das imagens utilizadas;
+- e segurança das informações processadas.
+
+Os dados utilizados no protótipo:
+- não serão armazenados em bancos públicos;
+- não serão compartilhados externamente;
+- e serão utilizados exclusivamente para fins acadêmicos e científicos.
+
+---
+
+## 3) Benefícios e Confidencialidade
+
+Sua participação contribuirá para:
+- aprimorar a usabilidade do sistema VITA;
+- melhorar mecanismos de Inteligência Artificial Explicável;
+- e fortalecer a segurança de ferramentas de apoio ao diagnóstico precoce do TEA.
+
+Toda informação coletada será tratada de forma estritamente confidencial.
+
+Nenhuma publicação acadêmica identificará:
+- seu nome;
+- sua clínica;
+- ou qualquer dado pessoal sensível.
+
+---
+
+## 4) Declaração de Consentimento
+
+Declaro que:
+- compreendi os objetivos da pesquisa;
+- tive oportunidade de esclarecer dúvidas;
+- compreendo que minha participação é voluntária;
+- posso desistir a qualquer momento sem penalidades;
+- possuo mais de 18 anos;
+- e concordo livremente em participar deste estudo.
+
+---
+
+**Local e Data:**  
+_________________________________________________
+
+**Nome do Participante:**  
+_________________________________________________
+
+**Assinatura do Participante:**  
+_________________________________________________
+
+**Assinatura dos Pesquisadores:**  
+_________________________________________________
+
+---
+
+# 2. Questionários Pré e Pós-Teste (Formulários Finais)
+
+> Instrumentos destinados à aplicação via Google Forms ou formulário impresso.
+
+---
+
+# A) Questionário Pré-Teste (Perfil e Contexto)
+
+## Objetivo
+Mapear:
+- familiaridade tecnológica;
+- experiência clínica;
+- e carga cognitiva do profissional.
+
+---
+
+### 1. Qual sua especialidade principal?
+
+- ( ) Neuropediatria
+- ( ) Psiquiatria
+- ( ) Psicologia / Neuropsicologia
+- ( ) Outro
+
+---
+
+### 2. Há quantos anos você atua no diagnóstico ou acompanhamento do TEA?
+
+- ( ) 0–2 anos
+- ( ) 3–5 anos
+- ( ) Mais de 5 anos
+
+---
+
+### 3. Em uma escala de 1 a 5, qual seu nível de conforto com o uso de novas tecnologias (softwares clínicos ou IA)?
+
+| Escala | Significado |
+| :--- | :--- |
+| 1 | Muito baixo |
+| 2 | Baixo |
+| 3 | Médio |
+| 4 | Alto |
+| 5 | Muito alto |
+
+---
+
+### 4. Com que frequência você sente fadiga mental ao observar microexpressões faciais após um longo dia de consultas?
+
+- ( ) Quase nunca
+- ( ) Às vezes
+- ( ) Frequentemente
+- ( ) Sempre
+
+---
+
+# B) Questionário Pós-Teste (Satisfação, Explicabilidade e Segurança)
+
+## Objetivo
+Avaliar:
+- utilidade clínica;
+- interpretabilidade da IA;
+- confiança;
+- e percepção de segurança.
+
+### Escala Likert:
+1 = Discordo Totalmente  
+5 = Concordo Totalmente
+
+---
+
+| Afirmação | 1 | 2 | 3 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Achei o sistema VITA fácil de usar e as telas seguiram uma ordem lógica. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| O Heatmap me ajudou a compreender visualmente a decisão da IA. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| A quantificação regional (olhos, boca, nariz) faz sentido clínico para mim. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| O relatório em linguagem natural foi claro e útil para comunicação clínica. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| O Feedback Loop representa um controle de segurança importante. | ☐ | ☐ | ☐ | ☐ | ☐ |
+
+---
+
+## Pergunta Aberta
+
+**Quais os maiores riscos, falhas ou limitações que você identificou ao utilizar o sistema VITA em um cenário clínico real?**
+
+____________________________________________________________________
+
+____________________________________________________________________
+
+____________________________________________________________________
+
+---
+
+# 3. Tabela de Observação do Usuário (Preenchível)
+
+> Instrumento utilizado silenciosamente pelo avaliador durante a execução prática das tarefas.
+
+---
+
+| Nº | Tarefa Solicitada | Sucesso? (Sim / Não / Parcial) | Tempo Gasto (Segundos) | Observações (Erros, dúvidas, atritos cognitivos) |
+| :--- | :--- | :---: | :---: | :--- |
+| 1 | Acessar o sistema e realizar upload seguro da imagem do paciente. | [ ] | [ ] | |
+| 2 | Localizar o Score de Predição e interpretar o Heatmap. | [ ] | [ ] | |
+| 3 | Interpretar o Gráfico de Contribuição Regional. | [ ] | [ ] | |
+| 4 | Ler o relatório explicativo e exportar o laudo em PDF. | [ ] | [ ] | |
+| 5 | Utilizar o Feedback Loop para confirmar a predição da IA. | [ ] | [ ] | |
+
+---
+
+# 4. Formulário de Avaliação Heurística (Inspeção)
+
+> Instrumento destinado a especialistas em IHC para identificação de violações heurísticas no protótipo.
+
+---
+
+| Heurística Violada | Erro / Problema Identificado | Localização (Tela/Componente) | Gravidade (0–4) | Recomendação de Solução |
+| :--- | :--- | :--- | :---: | :--- |
+| Ex: Prevenção de Erros | O sistema permite envio de feedback sem selecionar classe correta, gerando risco de *Data Poisoning*. | Tela de Feedback | 4 | Desabilitar botão até preenchimento obrigatório. |
+| [Preencher] | [Preencher] | [Preencher] | [ ] | [Preencher] |
+| [Preencher] | [Preencher] | [Preencher] | [ ] | [Preencher] |
+| [Preencher] | [Preencher] | [Preencher] | [ ] | [Preencher] |
+
+---
+
+## Legenda de Gravidade
+
+| Nível | Significado |
+| :---: | :--- |
+| 0 | Sem importância |
+| 1 | Problema cosmético |
+| 2 | Problema simples |
+| 3 | Problema grave |
+| 4 | Problema catastrófico (impede uso ou compromete segurança) |
