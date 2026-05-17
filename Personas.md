@@ -2,6 +2,7 @@
 
 ## 1. Persona Primária
 
+(Luis Marim)
 **Nome Fictício:** Dra. Helena  
 **Função:** Neuropsicóloga ou Neuropediatra  
 
@@ -16,6 +17,33 @@ Atua em um meio acadêmico-clínico onde a precisão e a responsabilidade ética
 
 **Dores e Necessidades:**  
 Busca reduzir a subjetividade de suas observações e necessita de uma triagem mais rápida para encaminhar crianças à intervenção precoce. Precisa de uma “segunda opinião” objetiva para validar sua intuição clínica.
+
+
+***
+
+(Stella Correia)
+**Nome Fictício:** Dr. Ricardo    
+**Função:** Pediatra Geral (Atenção Primária / UBS)
+
+**Características Principais:**     
+É um médico de 45 anos, experiente em pediatria geral, mas que não possui especialização focada em transtornos do neurodesenvolvimento.
+Ele atua na linha de frente do atendimento e interage com o VITA com o objetivo de obter uma "segunda opinião rápida" para triagem, e não para aprofundar um diagnóstico complexo.
+
+**Contexto Social e Econômico:**     
+Está inserido em um ambiente de saúde pública ou de clínica popular que sofre com a alta demanda de pacientes e escassez de recursos.
+Sua dinâmica de trabalho permite apenas consultas muito rápidas, durando em média de 15 a 20 minutos, cenário no qual lida com famílias de variadas classes sociais buscando entender comportamentos diferentes em suas crianças.
+
+**Contexto Cultural:**      
+A cultura do seu ambiente de trabalho foca fortemente na medicina preventiva.
+Ele vivencia uma pressão constante e um dilema de responsabilidade: sente o peso de não poder deixar passar um diagnóstico (evitando os "falsos negativos"), ao mesmo tempo em que teme sobrecarregar a rede de especialistas com encaminhamentos que não sejam realmente necessários (evitando os "falsos positivos").
+
+**Dores e Necessidades:**     
+Escassez de tempo: Não possui a disponibilidade estrutural para aplicar testes extensos e subjetivos como o ADOS ou o ADI-R, que demandam horas de análise e equipes multidisciplinares.
+
+Insegurança na observação rápida: Tem consciência de que sinais faciais ou comportamentais sutis de TEA, como microexpressões ou ausência de contato visual, são facilmente ignorados na velocidade de uma consulta de rotina.
+
+Necessidade de justificativa: Precisa de uma evidência concreta e orientada a dados objetivos para suportar tecnicamente sua decisão de encaminhar a criança a um neuropsicólogo, ajudando a convencer os pais sobre a necessidade de investigação sem gerar alarmismo.
+
 
 ---
 
@@ -84,12 +112,9 @@ Para viabilizar a arquitetura de **Active Learning (Aprendizado Ativo)** e o **F
 - Informação essencial para retreinamento e refinamento do modelo  
 - Principal dado de interação para evolução contínua do sistema  
 
+---
 
 ![alt](https://github.com/LuiisMarim/vita-ihc/blob/main/DraHelena.jpg)
-
-# Mapa de empatia
-
-![Mapa de empatia](imagens/empatia.png)
 
 # Persona Primária: O Especialista (Neuropsicóloga/Neuropediatra)
 
@@ -144,7 +169,63 @@ Especialista focado no diagnóstico definitivo e intervenção, que utiliza o VI
 - **Confiança:** Capacidade de visualizar o raciocínio da IA (explicabilidade).
 - **Eficiência:** Redução significativa do tempo de análise inicial, permitindo foco na intervenção terapêutica.
 
+---
+![alt](https://github.com/LuiisMarim/vita-ihc/blob/main/DrRicardo.png)
+
+# Persona Secundária: O Triador (Pediatra Geral/Médico da Família)
+
+**Perfil:** Generalista que atua na linha de frente (UBS/Clínicas), utilizando o VITA para triagem rápida e encaminhamento (rastreio).
+
+---
+## 🧠 Mapa de Empatia
+
+## 👁️ O que o usuário VÊ
+
+- **Ambiente:** Salas de espera lotadas, consultas rápidas (15 min) e recursos limitados.
+- **Interface VITA:** Foco na visualização do *Score de Probabilidade* (Autista/Não-Autista) e no status de confiança (Alta/Média/Baixa).
+- **O Paciente:** Muitas crianças atendidas diariamente, dificultando a observação detalhada de comportamentos sutis ao longo do tempo.
+
+---
+
+## 👂 O que o usuário OUVE
+
+- **Das Famílias:** Relatos vagos sobre comportamentos atípicos (“ele é muito quieto”, “não olha no olho”).
+- **Do Sistema de Saúde:** Reclamações sobre a falta de especialistas disponíveis e necessidade de encaminhamentos bem justificados para não sobrecarregar a rede.
+- **Do Mercado:** Informações sobre novas tecnologias não intrusivas e acessíveis via webcam/celular.
+
+---
+
+## 🗣️ O que o usuário DIZ e FAZ
+
+- **Ação:** Utiliza o VITA como um “semáforo” de risco preliminar para triagem rápida.
+- **Ação:** Tira uma foto, realiza o upload e decide o encaminhamento com base no resultado binário fornecido pelo sistema.
+- **Discurso:** “Vou usar uma ferramenta de rastreio preliminar para verificar se precisamos de um especialista.”
+
+---
+
+## 💭 O que o usuário PENSA e SENTE
+
+- **Sentimento:** Medo de deixar passar um caso de TEA despercebido (subdiagnóstico) por falta de tempo ou especialização, além de frustração com a escassez de ferramentas não intrusivas na rede pública.
+- **Pensamento:** “Preciso de algo rápido e fácil, que não exija equipamentos caros como ressonância ou eletrodos.”
+
+---
+
+## ⚠️ Dores (Pains)
+
+- **Falta de Ferramentas:** Não possui acesso a testes complexos ou equipe multidisciplinar em seu local de trabalho.
+- **Insegurança:** Sente-se despreparado para avaliar sinais sutis de TEA apenas com observação em consultas breves.
+- **Custo:** Lida com barreiras de acesso a métodos diagnósticos caros e invasivos.
+
+---
+
+## ✨ Ganhos (Gains)
+
+- **Escalabilidade:** Capacidade de triar um alto volume de crianças com baixo custo, utilizando o VITA como ferramenta de rastreio em massa.
+- **Rapidez:** Obter uma resposta imediata para agir preventivamente e justificar encaminhamentos.
+- **Simplicidade:** Uso de tecnologia acessível por meio de um software web, sem necessidade de infraestrutura ou hardware complexo na UBS.
 # Contexto de uso
+
+---
 
 # Ambiente de Uso do VITA
 
@@ -448,6 +529,79 @@ A Dra. Helena exporta o relatório em PDF para o prontuário eletrônico do paci
    - Gráficos regionais anatômicos  
 4. **Output Textual:** Relatório em linguagem natural  
 5. **Ação Final:** Validação do especialista (Feedback Loop) e encerramento  
+
+---
+
+# Jornada do Usuário: Dr. Ricardo (Triagem e Encaminhamento)
+
+A jornada do usuário do **Dr. Ricardo** (*Persona Secundária: Pediatra Geral atuando em UBS*) difere substancialmente da jornada do especialista, exigindo um fluxo de interação otimizado para consultas rápidas de 15 a 20 minutos. Como especialista em Interação Humano-Computador (IHC) e Segurança da Informação, este fluxo é modelado com foco em minimizar a carga cognitiva, fornecer escalabilidade de triagem e garantir a proteção dos dados biométricos na linha de frente do atendimento.
+
+---
+
+## 1. O Gatilho: Observação e Entrada de Dados (Rastreio Seguro)
+
+### Cenário e Ação
+Durante uma consulta pediátrica de rotina, os pais trazem queixas vagas de comportamento ou o próprio Dr. Ricardo nota sinais sutis, como a ausência de contato visual. Ele (ou seu assistente) captura uma foto da face da criança e realiza o *upload* no sistema VITA via interface Web.
+
+### Modelagem de IHC e Segurança da Informação
+O ambiente digital deve ser extremamente fluido. A captura e o envio da imagem exigem protocolos rigorosos de criptografia e conformidade com normas de privacidade médica, protegendo os dados de entrada temporários ou permanentes do paciente. A interface fornece *feedback* contínuo de status para evitar incertezas do usuário durante o processamento algorítmico.
+
+---
+
+## 2. O Desenvolvimento: A Leitura em “Semáforo” (Decisão Rápida)
+
+### Ação do Usuário
+A interface de resultados é renderizada. Diferentemente da especialista (Dra. Helena), que realiza investigação visual aprofundada dos mapas de calor, o foco visual primário do Dr. Ricardo é a **pontuação de probabilidade** (*Score de Predição: Autista / Não-Autista*) e o status categórico de confiança (*Alta / Média / Baixa*).
+
+### Modelagem de IHC
+O design da *dashboard* deve ser minimalista e hierárquico, priorizando velocidade e facilidade de interpretação. Métricas estatísticas complexas e limiares avançados de incerteza da IA (como Entropia e coeficiente BALD), embora armazenados pelo sistema, devem ser abstraídos ou ocultados para este perfil de usuário, evitando poluição visual e sobrecarga cognitiva. O sistema deve atuar como um “semáforo” de risco.
+
+---
+
+## 3. A Consolidação: Justificativa e Comunicação Clínica
+
+### Ação do Usuário
+O Dr. Ricardo acessa o **relatório simplificado em linguagem natural** gerado pelo VITA.
+
+### Modelagem de IHC
+Por não possuir especialização aprofundada em transtornos do neurodesenvolvimento, ele utiliza o texto gerado pela plataforma como suporte cognitivo. O relatório traduz os dados visuais do rastreio em evidências objetivas e tangíveis, fornecendo ao médico o embasamento necessário para explicar aos pais a necessidade de investigação adicional, sem causar alarmismo infundado.
+
+---
+
+## 4. O Encerramento: O Encaminhamento Responsável
+
+### Ação do Usuário
+Amparado pela “segunda opinião rápida” e de baixo custo, o médico gera o encaminhamento do paciente para uma clínica multidisciplinar ou um neuropsicólogo.
+
+### Modelagem de IHC e Segurança da Informação
+A tarefa é finalizada com a exportação segura do documento de triagem. Em sistemas de apoio à decisão clínica, é fundamental que o log de auditoria registre esta ação, associando o *score* obtido à identidade autenticada do Dr. Ricardo, preservando a rastreabilidade (*Accountability*) das avaliações executadas na UBS.
+
+---
+
+# Resumo do Fluxo de Tarefa — Dr. Ricardo (Pediatra Geral / UBS)
+
+## 1. Input — Entrada Segura de Dados
+Captura da imagem facial da criança e realização do *upload* seguro via interface Web.
+
+---
+
+## 2. Processamento
+Execução da inferência algorítmica pelo sistema (*back-end*), mantendo criptografia e proteção dos dados biométricos de entrada.
+
+---
+
+## 3. Output Visual — Leitura em “Semáforo”
+Exibição da *dashboard* minimalista com foco direto no **Score de Probabilidade** (*Autista/Não-Autista*) e no **Status de Confiança** (*Alta/Média/Baixa*), abstraindo métricas complexas (como Entropia) para agilizar a tomada de decisão.
+
+---
+
+## 4. Output Textual — Justificativa Clínica
+Leitura do relatório simplificado em linguagem natural, traduzindo o resultado da inteligência artificial em evidências tangíveis para comunicação clínica com os pais.
+
+---
+
+## 5. Ação Final — Encaminhamento e Registro
+Decisão de encaminhamento para a rede especializada, exportação do documento de triagem e registro nos logs de auditoria do sistema, garantindo a rastreabilidade da avaliação.
 
 
 
