@@ -32,6 +32,40 @@ O fluxo de interação do VITA foi estruturado em **4 etapas sequenciais**, repr
 | **Tela 4 — Feedback** | O especialista registra sua concordância com a predição (Concordo Plenamente / Concordo Parcialmente / Discordo), retroalimentando o modelo. |
  
 ---
+# 2.1 Rastreabilidade — Modelagem Conversacional vs. Interface Final
+
+Para comprovar o alinhamento estrutural entre a modelagem de tarefas, a Engenharia Semiótica (MoLIC) e o protótipo final de alta fidelidade implementado em React com TypeScript, a tabela abaixo estabelece a rastreabilidade entre:
+- as cenas conversacionais modeladas;
+- os signos presentes na interface;
+- e as tarefas cognitivas apoiadas pelo sistema VITA.
+
+O objetivo é demonstrar que cada elemento visual da interface possui fundamentação direta nas análises de IHC, nos modelos HTA/GOMS/CTT e nos princípios de Inteligência Artificial Explicável (XAI).
+
+---
+
+| Cena MoLIC (Diálogo) | Tela / Protótipo Correspondente | Signos na Interface (Semiótica) | Tarefa Apoiada (HTA / GOMS / CTT) |
+| :--- | :--- | :--- | :--- |
+| **Cena 1 — Preparação e Entrada de Dados Clínicos** | **Tela 1 — Upload de Dados** | • Campo “Nome do Paciente”<br><br>• Campo “Data da Sessão”<br><br>• Área de Upload de Imagem<br><br>• Barra de Progresso / Status | **HTA 0 — Submeter imagem facial para análise.**<br><br>A interface materializa a entrada segura dos dados biométricos do paciente, reduzindo erros operacionais e fornecendo visibilidade contínua do estado do sistema. |
+| **Caixa Preta — Processamento e Validação** | **Tela 1 — Estados de Carregamento e Erro** | • Indicador textual “Processando IA”<br><br>• Modal de Alerta de Qualidade da Imagem (*Breakdown*) | **Processamento em Background.**<br><br>Executa pré-processamento, validação da malha facial via MediaPipe e verificação de integridade antes da submissão à GPU, prevenindo falhas de inferência e fortalecendo a segurança da entrada biométrica. |
+| **Cena 2 — Inspeção Diagnóstica e XAI** | **Tela 2 — Análise XAI Completa** | • Score de Predição (“Autista”)<br><br>• Indicador de Confiança (“Alta”)<br><br>• Heatmap Grad-CAM++<br><br>• Gráfico de Contribuição Regional | **GOMS — Goal 0: Validar Predição da IA.**<br><br>O usuário interpreta visualmente a Inteligência Artificial Explicável (XAI), auditando as regiões faciais ativadas pela rede neural (olhos, boca e nariz). |
+| **Cena 2 — Continuação do Diálogo Explicativo** | **Tela 3 — Explicação Detalhada** | • Abas de Nível (“Básica”, “Detalhada”, “Técnica”)<br><br>• Relatório em Linguagem Natural | **CTT — Compreender Relatório Diagnóstico.**<br><br>A interface traduz a saída matemática da IA em justificativas clínicas interpretáveis, reduzindo a opacidade algorítmica e a carga cognitiva do especialista. |
+| **Cena 3 — Ciclo de Feedback e Encerramento** | **Tela 4 — Feedback do Especialista** | • Botões de Concordância (“Sim, acertou” / “Não, errou”)<br><br>• Campo de Comentário Opcional<br><br>• Botão “Exportar Relatório” | **HTA 0 — Fornecer feedback sobre a predição.**<br><br>Implementa o paradigma *Human-in-the-loop*, exigindo validação humana explícita antes da gravação dos dados de feedback, mitigando riscos de *Data Poisoning* no retreinamento da IA. |
+
+---
+
+# Consolidação da Rastreabilidade
+
+A rastreabilidade demonstra que:
+- cada signo da interface possui origem em uma necessidade cognitiva identificada;
+- os componentes visuais derivam diretamente das tarefas modeladas;
+- e os mecanismos de segurança implementados na interface refletem decisões tomadas durante a modelagem de interação e análise semiótica.
+
+Dessa forma, o VITA deixa de ser apenas um protótipo visual e passa a constituir um ecossistema coerente entre:
+- modelagem de tarefas;
+- engenharia semiótica;
+- experiência do usuário;
+- segurança da informação;
+- e Inteligência Artificial Explicável aplicada ao contexto clínico.
  
 ## 3. Telas Desenhadas
  
