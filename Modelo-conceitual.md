@@ -52,14 +52,35 @@ flowchart TD
  
 ---
  
-## 4. Esquema Conceitual de Signos
- 
-**Avaliação de Paciente (A)** — envio de dados clínicos para predição da IA
- 
-| signo | origem / observações | tipo de conteúdo | restrição sobre o conteúdo | valor default | prevenção (PP/PA/AL) e recuperação (RA/CE) |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| + Nome do Paciente | domínio / Identifica a criança triada | texto | não pode ser nulo | — | PP: asterisco indicando campo obrigatório. <br> RA: preposto destaca o campo em vermelho descrevendo o erro. |
-| + Arquivos de Imagem/Vídeo | domínio / Material biométrico para a rede neural | upload de arquivo | formatos permitidos (jpg, png, mp4) e não nulo | — | PA: sistema impede a seleção de formatos incompatíveis na janela do SO. <br> CE: se o arquivo estiver corrompido, sugere "Arquivo danificado. Faça upload da imagem novamente". |
-| Data da Sessão Clínica | domínio / Para controle da análise temporal | data | deve ser menor ou igual à data atual | data atual | PA: não permite selecionar dias no futuro no calendário. |
-| Feedback de Concordância | aplicação / Validação do especialista para refinar o modelo | seleção simples | conjunto fixo: {Concordo Plenamente, Concordo Parcialmente, Discordo} | — | PP: dica textual de que o preenchimento auxilia na evolução do sistema, mas é opcional. |
- 
+# 4. Esquema Conceitual de Signos (Ampliado e Consolidado)
+
+## Avaliação de Paciente (A)
+
+Envio de dados clínicos para predição da Inteligência Artificial e retorno dos mecanismos de explicabilidade (XAI).
+
+---
+
+| Signo | Origem / Observações | Tipo de Conteúdo | Restrição sobre o Conteúdo | Valor Default | Prevenção (PP/PA/AL) e Recuperação (RA/CE) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Nome do Paciente** | Domínio / Identifica a criança triada | Texto | Não pode ser nulo | — | **PP:** Asterisco indicando campo obrigatório.<br><br>**RA:** Sistema destaca o campo em vermelho e descreve o erro ao usuário. |
+| **Arquivos de Imagem** | Domínio / Material biométrico utilizado pela rede neural | Upload de arquivo | Apenas formatos `.jpg` e `.png`; campo obrigatório | — | **PA:** Sistema impede seleção de formatos incompatíveis no sistema operacional.<br><br>**CE:** Caso o arquivo esteja corrompido, exibir mensagem: *“Arquivo danificado. Envie novamente.”* |
+| **Data da Sessão Clínica** | Domínio / Controle temporal da análise | Data | Deve ser menor ou igual à data atual | Data atual | **PA:** Calendário bloqueia seleção de datas futuras. |
+| **Status de Processamento** | Sistema / Visibilidade do estado da inferência via GPU | Visual / Texto dinâmico | Estados permitidos: `{Enviando, Detectando Face, Processando IA}` | “Aguardando imagem” | **PP/AL:** Barra de progresso dinâmica evita que o usuário interprete o sistema como travado durante processamento pesado. |
+| **Alerta de Qualidade da Imagem** | Sistema / Validação do motor de Visão Computacional | Texto / Modal | Exibido apenas quando o MediaPipe não detecta malha facial frontal | — | **PA:** Sistema impede processamento em GPU caso a face seja inválida.<br><br>**RA:** Exibir mensagem: *“Face não detectada. Envie imagem com melhor iluminação e rosto frontal.”* |
+| **Score de Predição e Confiança** | Sistema (IA) / Resultado principal do EfficientNet-B0 | Visual / Texto | Classes possíveis: `{Autista, Não-Autista}`.<br>Confiança: `{Alta, Média, Baixa}` | — | **AL:** Uso de cores semafóricas (Verde, Amarelo e Vermelho) para percepção clínica rápida. |
+| **Mapa de Calor (Heatmap)** | Sistema (XAI) / Grad-CAM++ destacando regiões faciais relevantes | Imagem sobreposta | Renderizado apenas após inferência bem-sucedida | — | **PP:** Tooltip (“?”) explicando significado clínico das cores quentes e frias. |
+| **Gráfico de Contribuição Regional** | Sistema (XAI) / Quantificação anatômica das ativações | Gráfico de barras | Soma dos percentuais deve ser ≤ 100% | — | **AL:** Ordenação hierárquica do maior percentual para o menor, agilizando leitura clínica. |
+| **Relatório Explicativo** | Sistema (XAI) / Tradução da lógica algorítmica para linguagem clínica | Texto gerado automaticamente | Não pode conter códigos técnicos ou jargões computacionais | — | **AL:** Inclusão de aviso de isenção de responsabilidade médica no rodapé do relatório. |
+| **Feedback de Concordância** | Aplicação / Validação clínica para Aprendizado Ativo | Seleção simples | Conjunto fixo: `{Confirmar Predição, Corrigir Predição}` | — | **PA:** Botão permanece inativo até que o relatório XAI seja completamente renderizado, garantindo leitura mínima antes do envio do feedback e reduzindo risco de *Data Poisoning*. |
+
+---
+
+## Legenda das Estratégias de Prevenção e Recuperação
+
+| Sigla | Significado |
+| :--- | :--- |
+| **PP** | Prevenção Primária |
+| **PA** | Prevenção por Ação do Sistema |
+| **AL** | Alerta ao Usuário |
+| **RA** | Recuperação Assistida |
+| **CE** | Correção de Erro |
