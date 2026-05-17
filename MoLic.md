@@ -1,69 +1,230 @@
-# Diagramas MoLIC
+# MoLIC – Linguagem de Modelagem para Interação como Conversa
 
-## 🎯 Cenário 1 — Triagem de TEA
+Para modelar a interação do sistema VITA de forma alinhada aos princípios de Interação Humano-Computador (IHC), utilizou-se a linguagem MoLIC (Modeling Language for Interaction as Conversation), representando a aplicação como um preposto conversacional entre o designer do sistema e o profissional da saúde.
+
+O fluxo abaixo consolida toda a jornada de diagnóstico assistido em uma única estrutura comunicativa, incorporando:
+- cenas de interação;
+- processamento interno invisível ao usuário;
+- mecanismos de recuperação de erro (*breakdowns*);
+- validações de segurança biométrica;
+- e o ciclo de feedback humano (*Human-in-the-loop*).
+
+---
+
+# MoLIC — Fluxo Principal do VITA
 
 ```mermaid
+---
+config:
+  layout: elk
+---
 flowchart LR
 
-    I((Início))
-    S1((Aguardando solicitação))
-    S2((Aguardando arquivos))
-    S3((Processando dados))
-    S4((Exibindo resultado))
-    F((Fim))
+    %% ===== PONTO DE ACESSO =====
 
-    U1[U: Solicitar triagem]
-    D1[D: Solicitar imagens]
-    U2[U: Enviar arquivos]
-    D2[D: Validar arquivos]
-    D3[D: Processar dados]
-    D4[D: Exibir score de TEA]
+    Inicio(("Início")):::access
 
-    I --> S1 --> U1 --> D1 --> S2 --> U2 --> D2 --> S3 --> D3 --> S4 --> D4 --> F
+    %% ===== CENA 1 =====
 
-    E1{{Breakdown: Arquivo inválido}}
-    E2{{Breakdown: Arquivo não enviado}}
+    Inicio --> Cena1
 
-    U2 --> E1
-    E1 --> D1
+    Cena1(["Cena 1<br/><br/>
+    Preparação e Entrada de Dados Clínicos<br/><br/>
+    + Imagem do Rosto (Upload)<br/>
+    - Nome/ID do Paciente<br/>
+    [ Analisar Paciente ]"]):::scene
 
-    U1 --> E2
-    E2 --> S1
+    %% ===== FALA DO USUÁRIO =====
+
+    Cena1 -->|"U: processar imagem"| Processamento
+
+    %% ===== CAIXA PRETA =====
+
+    Processamento["Processamento Interno<br/><br/>
+    • Pré-processamento<br/>
+    • Validação Facial (MediaPipe)<br/>
+    • Inferência EfficientNet-B0"]:::blackbox
+
+    %% ===== BREAKDOWN =====
+
+    Processamento -.->|"D: erro qualidade da imagem"| Breakdown
+
+    Breakdown(["Breakdown<br/><br/>
+    Face não detectada<br/>
+    ou formato inválido"]):::breakdown
+
+    Breakdown -.->|"U: reenviar imagem"| Cena1
+
+    %% ===== SUCESSO =====
+
+    Processamento -->|"D: exibir resultados XAI"| Cena2
+
+    %% ===== CENA 2 =====
+
+    Cena2(["Cena 2<br/><br/>
+    Inspeção Diagnóstica e XAI<br/><br/>
+    Score de Confiança<br/>
+    Heatmap Grad-CAM++<br/>
+    Gráfico Regional<br/>
+    Relatório Explicativo<br/>
+    [ Ir para Validação ]"]):::scene
+
+    %% ===== TRANSIÇÃO =====
+
+    Cena2 -->|"U: avaliar predição"| Cena3
+
+    %% ===== CENA 3 =====
+
+    Cena3(["Cena 3<br/><br/>
+    Ciclo de Feedback e Encerramento<br/><br/>
+    + Confirmar Predição<br/>
+    + Corrigir Predição<br/>
+    - Comentário Clínico<br/>
+    [ Exportar Laudo e Encerrar ]"]):::scene
+
+    %% ===== PONTO FINAL =====
+
+    Cena3 -->|"U: finalizar sessão"| Fim
+
+    Fim((("Fim"))):::access
+
+    %% ===== ESTILOS =====
+
+    classDef scene fill:#eef2ff,stroke:#6366f1,color:#111827,rx:25,ry:25
+    classDef blackbox fill:#111827,stroke:#000000,color:#ffffff
+    classDef breakdown fill:#fef2f2,stroke:#ef4444,color:#111827
+    classDef access fill:#dcfce7,stroke:#22c55e,color:#111827
 ```
 
 ---
 
-## 🎯 Cenário 2 — Explicabilidade e Feedback
+# MoLIC — Breakdown e Recuperação
 
 ```mermaid
+---
+config:
+  layout: elk
+---
 flowchart LR
 
-    I((Início - Resultado disponível))
-    S1((Aguardando explicação))
-    S2((Gerando explicação))
-    S3((Exibindo explicação))
-    S4((Aguardando avaliação))
-    S5((Registrando feedback))
-    F((Fim))
+    %% ===== PONTO DE ACESSO =====
 
-    U1[U: Solicitar explicação]
-    D1[D: Gerar explicações]
-    D2[D: Exibir heatmaps]
-    D3[D: Exibir relatório]
+    Inicio(("Início")):::access
 
-    U2[U: Comparar com avaliação]
-    U3[U: Registrar feedback]
+    %% ===== CENA 1 =====
 
-    D4[D: Armazenar feedback]
+    Inicio --> Cena1
 
-    I --> S1 --> U1 --> S2 --> D1 --> S3 --> D2 --> D3 --> S4 --> U2 --> U3 --> S5 --> D4 --> F
+    Cena1(["Cena 1<br/><br/>
+    Entrada de Dados Clínicos<br/><br/>
+    + Imagem do Rosto<br/>
+    - Nome/ID do Paciente<br/>
+    [ Analisar Paciente ]"]):::scene
 
-    E1{{Breakdown: Falha na explicação}}
+    %% ===== FALA DO USUÁRIO =====
 
-    D1 --> E1
-    E1 --> S2
+    Cena1 -->|"U: processar imagem"| Blackbox
+
+    %% ===== PROCESSAMENTO =====
+
+    Blackbox["Processamento Interno<br/><br/>
+    • Validação Facial<br/>
+    • MediaPipe<br/>
+    • Pré-processamento"]:::blackbox
+
+    %% ===== BREAKDOWN =====
+
+    Blackbox -.->|"D: erro qualidade da imagem"| Breakdown
+
+    %% ===== CENA DE RECUPERAÇÃO =====
+
+    Breakdown(["Cena de Recuperação<br/><br/>
+    Face não detectada<br/>
+    ou formato inválido<br/><br/>
+    [ Reenviar Imagem ]"]):::breakdown
+
+    %% ===== RETORNO =====
+
+    Breakdown -.->|"U: reenviar imagem"| Cena1
+
+    %% ===== CAMINHO FELIZ =====
+
+    Blackbox -->|"D: imagem válida"| Cena2
+
+    %% ===== CENA 2 =====
+
+    Cena2(["Cena 2<br/><br/>
+    Resultados XAI<br/><br/>
+    Score de Confiança<br/>
+    Heatmap Grad-CAM++<br/>
+    Gráfico Regional<br/>
+    Relatório Explicativo"]):::scene
+
+    %% ===== PONTO FINAL =====
+
+    Cena2 -->|"U: continuar análise"| Fim
+
+    Fim((("Fim"))):::access
+
+    %% ===== ESTILOS =====
+
+    classDef scene fill:#eef2ff,stroke:#6366f1,color:#111827,rx:25,ry:25
+    classDef blackbox fill:#111827,stroke:#000000,color:#ffffff
+    classDef breakdown fill:#fef2f2,stroke:#ef4444,color:#111827
+    classDef access fill:#dcfce7,stroke:#22c55e,color:#111827
 ```
+---
+
+# Justificativa Semiótica e de Segurança
+
+## Cenas e Signos
+
+Os retângulos arredondados representam cenas conversacionais em que o médico interage diretamente com os signos do sistema.
+
+Na Cena 2, o VITA traduz resultados matemáticos da Inteligência Artificial em elementos interpretáveis clinicamente:
+- Heatmaps;
+- Scores de confiança;
+- gráficos anatômicos;
+- e relatórios em linguagem natural.
+
+Essa abordagem reduz a opacidade da IA e fortalece a interpretabilidade clínica (XAI).
 
 ---
 
-O sistema foi modelado em dois MoLIC distintos pois representa duas conversas diferentes: uma orientada à execução (predição) e outra à negociação de significado (explicabilidade)
+## Caixa Preta de Processamento
+
+O bloco de processamento interno representa o momento em que:
+- ocorre validação biométrica da imagem;
+- o MediaPipe verifica integridade facial;
+- a inferência é executada na EfficientNet-B0;
+- e mecanismos de segurança atuam isoladamente.
+
+O usuário não possui interação direta nesse estágio, preservando abstração e segurança operacional.
+
+---
+
+## Breakdowns e Recuperação
+
+Os caminhos tracejados representam rupturas comunicacionais (*breakdowns*).
+
+Caso:
+- a imagem esteja corrompida;
+- a face não seja detectada;
+- ou existam falhas estruturais no upload,
+
+o sistema interrompe o fluxo principal e comunica explicitamente o problema ao usuário, oferecendo recuperação segura por meio do reenvio da imagem.
+
+---
+
+## Encerramento e Feedback Humano
+
+Antes do encerramento da sessão, o sistema exige manifestação explícita do especialista:
+- confirmação;
+- correção;
+- ou comentário clínico.
+
+Esse mecanismo implementa o paradigma *Human-in-the-loop*, garantindo:
+- rastreabilidade;
+- auditoria;
+- validação clínica humana;
+- e mitigação de *Data Poisoning* em retreinamentos futuros da IA.
