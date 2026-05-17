@@ -36,6 +36,11 @@ Por meio de modelos de aprendizado profundo aliados à **IA explicável**, o VIT
 
 ---
 
+## Título Original do TCC
+**Instrumento analítico de microexpressões faciais para o diagnóstico de TEA**
+
+---
+
 ## 🎯 Objetivo do Projeto
 
 Engenheirar e entregar uma ferramenta computacional capaz de:
@@ -59,6 +64,11 @@ O sistema é direcionado a:
 * Profissionais envolvidos na triagem e diagnóstico do TEA
 
 O VITA foi concebido para ser utilizado em **ambientes clínicos**, como consultórios e centros de triagem.
+
+---
+
+## Desenvolvimento de Interface
+Sim. Está previsto o desenvolvimento de uma interface de usuário (*Frontend*) utilizando **React** com **TypeScript**, garantindo uma aplicação web acessível, modular e escalável para os profissionais da saúde.
 
 ---
 
@@ -111,6 +121,21 @@ O projeto utiliza uma stack alinhada ao estado da arte atual:
 * O sistema foi concebido para atuar em cenários de atendimento, nos quais fatores como carga cognitiva, tempo limitado, fadiga e subjetividade podem impactar a qualidade e a consistência da avaliação clínica.
 
 * Nesse contexto, o VITA é utilizado em consultórios, clínicas especializadas ou centros de triagem como uma ferramenta complementar à prática profissional.
+
+---
+
+## Produto Final
+O produto final consiste em um **Sistema de Apoio à Decisão Clínica (CDSS)** desenvolvido como aplicação web.
+
+A plataforma integrará recursos de **Inteligência Artificial Explicável (XAI)** para oferecer aos especialistas:
+
+- Upload e processamento de imagens faciais;
+- Scores de predição;
+- Mapas de calor (*Heatmaps*);
+- Quantificação biométrica regional;
+- Relatórios automáticos em linguagem natural.
+
+O objetivo é auxiliar na triagem não intrusiva do Transtorno do Espectro Autista (TEA), promovendo maior apoio analítico ao processo clínico.
 
 ---
 
