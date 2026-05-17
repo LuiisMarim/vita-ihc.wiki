@@ -37,14 +37,29 @@ As exigências qualitativas determinam que a interface do VITA atue estritamente
  
 - **Fluxo de Trabalho Desimpedido:** O design deve prover um ambiente no qual o upload e a análise exijam intervenções (cliques) mínimas, focando o tempo útil apenas na checagem biométrica final e do histórico temporal do paciente.
  
-### 3.2 Quantitativo
- 
-Utilizando os principais fatores básicos quantitativos definidos por Mayhew (eficácia, eficiência e satisfação) e as características do projeto, podemos distribuir os pesos baseados na importância do fator de aceitação clínica do sistema (Total de 100%):
- 
-| Metas | Porcentagem | Justificativa |
-| :---- | :---- | :---- |
-| Eficácia (Effectiveness) | 40% | Sendo um sistema focado na saúde e num transtorno (TEA), o acerto das predições, o funcionamento dos scores probabilísticos e as análises biométricas não devem induzir o médico a um falso positivo ou negativo. A precisão de uso na interface é o critério clínico mais vital. |
-| Eficiência (Efficiency) | 30% | Um dos principais motivadores do projeto é reduzir o "longo tempo de triagem" dos processos tradicionais, como o ADOS. Portanto, a velocidade de retorno com predições explicativas da IA deve otimizar radicalmente o tempo da consulta em um ambiente sobrecarregado. |
-| Satisfação e Confiança (Satisfaction) | 20% | Médicos tendem a hesitar na adoção da IA que funcione como "caixa preta". Uma taxa alta desse peso reflete a necessidade de o especialista sentir-se completamente confortável de que as predições de XAI e os Heatmaps fazem sentido anatômico e clínico em seu fluxo natural de trabalho. |
-| Facilidade de Aprendizado (Learnability) | 10% | Como os especialistas em saúde já atuam sob altos níveis de fadiga mental e têm o tempo extremamente escasso, o sistema não pode demandar longos treinamentos. O upload de arquivos e leitura do relatório explicativo devem ser instintivos no primeiro uso. |
-| **Total** | **100%** | |
+# 3.2 Metas Quantitativas de Usabilidade
+
+Utilizando os cinco fatores clássicos de usabilidade e considerando o VITA como um Sistema de Apoio à Decisão Clínica (CDSS) de alto risco, as metas quantitativas foram estruturadas com foco em reduzir a carga cognitiva dos profissionais da saúde, aumentar a confiabilidade da Inteligência Artificial Explicável (XAI) e garantir segurança operacional no tratamento de dados biométricos sensíveis.
+
+---
+
+| Fator de Usabilidade | Peso | Métrica Observável de Interação | Justificativa Clínica e de Segurança |
+| :--- | :---: | :--- | :--- |
+| **Segurança no Uso (Safety / Prevenção de Erros)** | **30%** | **1.** 100% dos usuários são bloqueados ao tentar enviar um Feedback Loop vazio.<br><br>**2.** 0% de submissões de autodiagnóstico, exigindo autenticação médica validada. | **Foco em Segurança da Informação:** Prevenir erros operacionais é crítico em sistemas clínicos com Aprendizado Ativo. Um feedback incorreto ou vazio poderia comprometer o banco de dados de retreinamento (*Data Poisoning*), degradando a precisão da IA em futuras inferências clínicas. |
+| **Eficiência (Efficiency)** | **25%** | **1.** 90% dos usuários conseguem concluir o upload da imagem e visualizar a dashboard em menos de 30 segundos.<br><br>**2.** O tempo médio de leitura do Score de Predição não ultrapassa 10 segundos. | **Foco no Contexto Clínico:** O sistema deve funcionar como acelerador de triagem dentro de consultas médicas curtas (15 a 20 minutos), reduzindo cliques desnecessários e minimizando interrupções cognitivas durante o atendimento. |
+| **Facilidade de Aprendizado (Learnability)** | **15%** | **1.** 80% dos usuários conseguem localizar e interpretar o Gráfico de Contribuição Regional na primeira tentativa, sem solicitar ajuda.<br><br>**2.** 90% compreendem imediatamente o Relatório em Linguagem Natural. | **Foco na Redução da Carga Cognitiva:** Profissionais de saúde trabalham sob elevada fadiga mental. O primeiro contato com recursos de IA Explicável (Heatmaps, gráficos anatômicos e relatórios automáticos) deve ocorrer de forma intuitiva, sem dependência de treinamento extensivo. |
+| **Facilidade de Recordação (Memorability)** | **15%** | **1.** 95% dos profissionais que retornam ao sistema após 15 dias sem utilização conseguem exportar o laudo em PDF sem cometer erros de navegação. | **Foco na Rotina Médica:** O profissional utiliza múltiplos sistemas hospitalares diariamente. A arquitetura da informação do VITA deve seguir convenções visuais familiares, garantindo reconhecimento rápido mesmo após períodos de não utilização. |
+| **Satisfação e Confiança (Satisfaction / Trustworthiness)** | **15%** | **1.** Obter média superior a 4.0 (Escala Likert de 5 pontos) quanto à utilidade do Heatmap.<br><br>**2.** 85% dos usuários afirmam sentir segurança em utilizar o relatório textual como suporte para comunicação com os pais. | **Foco na Adoção Tecnológica:** A resistência a sistemas de IA “caixa-preta” é elevada no contexto médico. As métricas de satisfação medem o nível de confiança construído pela Inteligência Artificial Explicável (XAI) enquanto ferramenta de segunda opinião clínica. |
+
+---
+
+## Total de Distribuição dos Pesos
+
+| Critério | Peso |
+| :--- | :---: |
+| Segurança no Uso | 30% |
+| Eficiência | 25% |
+| Facilidade de Aprendizado | 15% |
+| Facilidade de Recordação | 15% |
+| Satisfação e Confiança | 15% |
+| **Total** | **100%** |
